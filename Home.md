@@ -1,28 +1,29 @@
 Welcome to the lago-front wiki!
 
-### <a name="stack"></a>Stack
+## Local environment setup
 
-We are using the following stack and tools for this app :
+To install the full app, you can refer to the [Lago README](https://github.com/getlago/lago#readme)
 
-#### Main libraries
+### Development usefull commands
 
-- [React](https://reactjs.org/docs/getting-started.html)
-- [TypeScript](https://www.typescriptlang.org/docs/)
-- [Apollo Client 3](https://www.apollographql.com/docs/react/)
-- [React Router V6](https://reactrouter.com/docs/en/v6)
-- [GraphQL](https://graphql.org/learn/)
-- [Styled-component](https://styled-components.com/docs)
-- [Material UI V5](https://mui.com/getting-started/installation/)
-- [Webpack](https://webpack.js.org/configuration/)
-- [Luxon](https://moment.github.io/luxon/docs/class/src/datetime.js~DateTime.html)
+```bash
+# Code formating
+yarn lint
 
-#### Code formating & tests
+# Tests
+yarn test
 
-- [Eslint](https://eslint.org/)
-- [Prettier](https://prettier.io/)
-- [Jest](https://jestjs.io/docs/getting-started)
+# Codegen to generate types from the api schemas
+# (make sure the api is running)
+yarn codegen
+yarn codegen:watch # will run anytime a new file is saved
 
-#### Tools
+# Translations
+yarn ditto # Pull new translations
+yarn ditto:addNew # Register new project from Ditto
 
-- [GraphQL Codegen](https://www.graphql-code-generator.com/) _- Auto generate TS code from graphql schemas_
-- [Ditto](https://www.dittowords.com/) _- To deal with the translations_
+# Bundle analyser
+yarn build:analyseBundle
+```
+
+**_Note : linter and tests are run during the pull request pipelines_**
