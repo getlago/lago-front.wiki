@@ -1,5 +1,3 @@
-# Icons
-
 All icons are located in the [src/public/icons](https://github.com/getlago/lago-front/tree/main/src/public/icons) folder.
 
 ## Use an Icon

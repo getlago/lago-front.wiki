@@ -1,13 +1,3 @@
-# Internationalization
-
-[Translations](#translations)
-&nbsp;&nbsp;&nbsp;&nbsp;[With dynamic variable](#dynamic-variables)
-&nbsp;&nbsp;&nbsp;&nbsp;[With links](#with-links)
-&nbsp;&nbsp;&nbsp;&nbsp;[Plurals](#plurals)
-[Dates](#dates)
-
-<a name="translations"></a>
-
 ## Translations
 
 We are using [Ditto](https://www.dittowords.com/) based on our Figma files to generate the translations.
@@ -22,14 +12,12 @@ type translateFunction = (
 ) => string;
 ```
 
-<a name="dynamic-variables"></a>
-
 ### Translation with dynamic variable
 
 Second argument of the **translate** function can be an array of data to use.
 For each key, include `{{key}}` in your translation string - which will be parsed to replace with the given value.
 
-```json
+```ts
 // in the translation file
 {
   "translation_key": "{{name}} has {{count}} cookies in her pocket."
@@ -48,11 +36,9 @@ For each key, include `{{key}}` in your translation string - which will be parse
 // output --> "Morgane has 7 cookies in her pocket."
 ```
 
-<a name="with-links"></a>
-
 ### Display links in a translation
 
-```json
+```ts
 {
   // In app link
   "translation_in_app_key_id": "Already have an account? <a data-text=\"Log in\" href=\"{{link}}\">-</a>",
@@ -83,8 +69,6 @@ const MyComponent = () => {
 The output will then look like this :
 <img height="80px" src="images/translations-with-link.png">
 
-<a name="plurals"></a>
-
 ### Plurals
 
 Third argument of the **translate** function can be a number :
@@ -95,7 +79,7 @@ Third argument of the **translate** function can be a number :
 
 Then use `|` to split your translations string for the same key.
 
-```json
+```ts
 // in the translation file
 {
   "translation_key": "I have no cake | I have {{ count }} cake | I have {{count}} cakes"
@@ -114,8 +98,6 @@ const MyComponent = ({ count }) => {
 // output for count === 1 --> "I have 1 cake"
 // output for count === 4 --> "I have 4 cakes"
 ```
-
-<a name="Dates"></a>
 
 ## Dates
 

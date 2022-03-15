@@ -1,12 +1,5 @@
 Welcome to the lago-front wiki!
 
-## Summary
-
-[Stack](#stack)
-[Internationalization](wiki/Internationalization)
-[Icons](wiki/Icons)
-[Toasts](wiki/Toasts)
-
 ### <a name="stack"></a>Stack
 
 We are using the following stack and tools for this app :

@@ -1,5 +1,3 @@
-# Toasts
-
 Toasts are at the root of the app. They can be called anywhere in the app as they're "stored" in the apollo cache.
 
 You can use them as follow :
