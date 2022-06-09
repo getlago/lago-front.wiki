@@ -1,5 +1,3 @@
-## <a name="stack"></a>Stack
-
 We are using the following stack and tools for this app :
 
 #### Main libraries

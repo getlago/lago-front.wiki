@@ -56,12 +56,8 @@ const MyComponent = () => {
     const { translate } = useI18nContext()
 
     return (
-        <Typography>
-            {translate('translation_key_id', { link: '/login' })}
-        <Typography>
-         <Typography>
-            {translate('translation_outter_key_id')}
-        <Typography>
+        <Typography html={translate('translation_key_id', { link: '/login' })} />
+        <Typography html={translate('translation_outter_key_id')} />
     )
 }
 ```
@@ -102,3 +98,37 @@ const MyComponent = ({ count }) => {
 ## Dates
 
 We use [Luxon](https://moment.github.io/luxon/#/) for all the date formatting in the app.
+
+```ts
+import { DateTime } from 'luxon'
+
+DateTime.fromISO("2022-04-13T14:40:26Z").toFormat('yyyy/LL/dd')}
+// --> 2022/04/13
+```
+
+## Numbers
+
+You can use the `intlFormatNumber` function from the [~/core/intlFormatNumber](https://github.com/getlago/lago-front/blob/main/src/core/intlFormatNumber.ts) file.
+
+```ts
+import { intlFormatNumber } from "~/core/intlFormatNumber";
+
+intlFormatNumber(432222.34, {
+  currencyDisplay: "code",
+  currency: "USD",
+  initialUnit: "standard",
+});
+// --> USD 432,222.34
+
+intlFormatNumber(432222, {
+  currencyDisplay: "code",
+  currency: "USD",
+});
+// --> USD 4,322.22 as default format is in cent
+
+intlFormatNumber(0.1, {
+  minimumFractionDigits: 2,
+  style: "percent",
+});
+// --> 0.10%
+```
