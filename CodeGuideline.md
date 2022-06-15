@@ -33,3 +33,75 @@ To avoid dead code, all the style should be in the same file as the TS code usin
 If you use the same style several time (general rule is >= 3 times but that's up to you) consider making a reusable style file.
 
 ⚠️ Inline css is forbidden in the app
+
+## Query / Mutation with apollo client
+
+Always use the hooks generated with the codegen to query or mutate datas from the api.
+
+1. Define your qgl schema
+2. Run `yarn codegen`
+3. Use the hook and/or the fragment generated
+
+```tsx
+// Sub component OrganizationDetails
+import { CurrentOrganizationFragment } from "~/generated/graphql";
+
+gql`
+  fragment CurrentOrganization on Organization {
+    id
+    name
+  }
+`;
+
+export const OrganizationDetails = (
+  organisation: CurrentOrganizationFragment
+) => {
+  return <div>{organisation.name}</div>;
+};
+```
+
+```tsx
+// Parent component UserInfo
+import {
+  useUserIdentifierQuery,
+  CurrentOrganizationFragmentDoc,
+  useUpdateUserMutation,
+} from "~/generated/graphql";
+import { OrganizationDetails } from "./OrganizationDetails";
+
+gql`
+  query UserIdentifier {
+    currentUser {
+      id
+      email
+      organisation {
+          ...CurrentOrganizationFragmentDoc
+      }
+    }
+  }
+
+  muation updateUser($input: UserInput!) {
+      updateUser(input: $input) {
+        id
+      }
+  }
+
+  ${CurrentOrganizationFragmentDoc}
+`;
+
+const UserIdentifier = () => {
+  const { data, loading, error } = useUserIdentifierQuery();
+  const [updateUser] = useUpdateUserMutation();
+
+  return (
+    <div>
+      <div>User email : {data?.currentUser?.email}</div>
+      <OrganizationDetails organisation={data?.currentUser?.organisation} />
+    </div>
+  );
+};
+```
+
+_Note_ : One query will generate 2 hooks : **useYourQueryNameQuery** & **useYourQueryNameLazyQuery**
+
+⚠️ If one of the subcomponent uses a part of the main query, make sure this component defines a fragment to avoid useless data fetching.
