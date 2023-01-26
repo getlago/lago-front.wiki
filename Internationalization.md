@@ -51,21 +51,82 @@ import { intlFormatNumber } from "~/core/intlFormatNumber";
 intlFormatNumber(432222.34, {
   currencyDisplay: "code",
   currency: "USD",
-  initialUnit: "standard",
+  maximumFractionDigits: 2,
 });
 // --> USD 432,222.34
 
 intlFormatNumber(432222, {
   currencyDisplay: "code",
   currency: "USD",
+  minimumFractionDigits: 3,
 });
-// --> USD 4,322.22 as default format is in cent
+// --> USD 4,322.220 as default format is in cent
 
 intlFormatNumber(0.1, {
   minimumFractionDigits: 2,
   style: "percent",
 });
 // --> 0.10%
+```
+
+## Amount and Currency
+
+Some currency have specificity (ex: allowing 3 decimals, or allowing 0 decimals).
+
+Also, to avoid issues with float storages, amounts are stored on the API in the smalles unit possible (ex: cents for EUR, USD..., regular unit for the currency not accepting decimals).
+
+To deal with this issue in app, several functions have been defined for you to use:
+
+### Serializers
+
+**SerializeAmount** - Use it to convert the amount value according to currency to be sent to the API
+
+```ts
+import { serializeAmount } from "~/core/serializers/serializeAmount";
+
+serializeAmount(100, CurrencyEnum.Jpy); // --> 100 as JPY does not accepts decimals
+serializeAmount(9.95, CurrencyEnum.Jpy); // --> 10 as JPY does not accepts decimals
+serializeAmount(9.95, CurrencyEnum.Usd); // --> 995 as USD accepts 2 decimals
+serializeAmount(100, CurrencyEnum.Bhd); // --> 100000 as BHD accepts 3 decimals
+```
+
+**DeserializeAmount** - Use it to convert an amount value received from the API to a readable unit according to the currency
+
+```ts
+import { deserializeAmount } from "~/core/serializers/serializeAmount";
+
+deserializeAmount(100, CurrencyEnum.Jpy); // --> 100 as JPY does not accepts decimals and is stored in the JPY unit
+deserializeAmount(9.95, CurrencyEnum.Jpy); // --> 10 as JPY does not accepts decimals
+deserializeAmount(100, CurrencyEnum.Usd); // --> 1 as USD accepts 2 decimals and is stored in cents
+deserializeAmount(0.1, CurrencyEnum.Bhd); // --> 100000 as BHD accepts 3 decimals
+```
+
+### Components
+
+**Amount Input**
+To be sure that accepted values match the currency constraints, we have a component `AmountInput` that will add the mandatory constraints to the input
+
+```tsx
+import { AmountInput, ComboBox } from "~/components/form";
+
+const Form = () => {
+  return (
+    <AmountInput
+      name="name"
+      currency="USD"
+      label={translate("text_624453d52e945301380e49b6")}
+      value={valuePointer?.amount}
+      onChange={handleUpdate}
+      InputProps={{
+        endAdornment: (
+          <InputAdornment position="end">
+            {getCurrencySymbol(currency)}
+          </InputAdornment>
+        ),
+      }}
+    />
+  );
+};
 ```
 
 ## Translations

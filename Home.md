@@ -120,6 +120,7 @@ This list is note exhaustive, it display the main file structure and some necess
 │   └── MergeTranslationFiles.js # Translations comes with one file per project, this script merge them in one file (automatically done in the yarn:ditto command)
 ├── src
 │   ├── App.tsx # Main component initializing ApolloClient, and the different providers
+│   ├── formValidationSchemas # Files to validate complexe objects with YUP
 │   ├── components
 │   │   ├── RouteWrapper.tsx # Component that deals with the routes formatting
 │   │   ├── UserIdentifier.tsx # Component used to identify the user if logged in
