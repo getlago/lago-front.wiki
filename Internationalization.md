@@ -1,12 +1,44 @@
 ## Dates
 
-We use [Luxon](https://moment.github.io/luxon/#/) for all the date formatting in the app.
+We use the [Luxon](https://moment.github.io/luxon/#/) library to format dates.
+However, **we have different timezones in the app** (organization, customer, lago UTC) implying to have timezone format.
+By default, the timezone of the app is set to the selected organization timezone so you don't have to deal with it and can just use the Luxon formatter.
 
 ```ts
 import { DateTime } from 'luxon'
 
-DateTime.fromISO("2022-04-13T14:40:26Z").toFormat('yyyy/LL/dd')}
+DateTime.fromISO("2022-04-13T14:40:26Z").toFormat('LLL. dd, yyyy')}
 // --> 2022/04/13
+```
+
+_Note :_ The default format in the app is `LLL. dd, yyyy`
+
+If you need to use another timezone, you can use the following :
+
+```ts
+import { formatDateToTZ, getTimezoneConfig } from "~/core/timezone";
+
+const { name, offset /* Can be usefull for displaying informations*/ } =
+  getTimezoneConfig(TZ_AMERICA_ARGENTINA_BUENOS_AIRES);
+
+formatDateToTZ("2022-04-13T14:40:26Z", name);
+```
+
+There is also a component that allow to display the date with a tooltip with the same date displayed in different timezone :
+
+<img height="150px" src="images/DateTime.png">
+
+```tsx
+import { TimezoneDate } from "~/components/TimezoneDate";
+import { TimezoneEnum } from "~/generated/graphql";
+
+const UseTimezone = (date: string, customerTimezone: TimezoneEnum) => {
+  <TimezoneDate
+    date={date}
+    customerTimezone={customerTimezone}
+    mainTimezone="organization"
+  />;
+};
 ```
 
 ## Numbers
