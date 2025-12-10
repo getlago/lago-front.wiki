@@ -13,7 +13,6 @@ Please refer to the [main Lago Wiki](https://github.com/getlago/lago/wiki) for f
 | [React 18](https://react.dev/)                                        | UI framework with TypeScript   |
 | [Apollo Client 3](https://www.apollographql.com/docs/react/)          | GraphQL state management       |
 | [React Router DOM](https://reactrouter.com/)                          | Navigation (legacy routes)     |
-| [TanStack Router](https://tanstack.com/router)                        | Navigation (newer routes)      |
 | [Material UI 5](https://mui.com/)                                     | Component library              |
 | [TailwindCSS](https://tailwindcss.com/)                               | Utility-first CSS framework    |
 | [Vite](https://vitejs.dev/)                                           | Build tool and dev server      |
@@ -129,6 +128,5 @@ Components are organized by business domain (e.g., `/components/customers/`, `/c
 
 **Important conventions:**
 
-- Avoid default exports – use named exports for clarity
 - Form components follow a pattern: base component + Formik-integrated field variant
 - Keep related logic close to where it's used
