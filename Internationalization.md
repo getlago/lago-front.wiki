@@ -1,3 +1,5 @@
+# Internationalization
+
 ## Dates
 
 We use the [Luxon](https://moment.github.io/luxon/#/) library to format dates.
@@ -5,9 +7,9 @@ However, **we have different timezones in the app** (organization, customer, lag
 By default, the timezone of the app is set to the selected organization timezone so you don't have to deal with it and can just use the Luxon formatter.
 
 ```ts
-import { DateTime } from 'luxon'
+import { DateTime } from "luxon";
 
-DateTime.fromISO("2022-04-13T14:40:26Z").toFormat('LLL. dd, yyyy')
+DateTime.fromISO("2022-04-13T14:40:26Z").toFormat("LLL. dd, yyyy");
 // --> 2022/04/13
 ```
 
@@ -18,7 +20,9 @@ If you need to use another timezone, you can use the following :
 ```ts
 import { intlFormatDateTime } from "~/core/timezone";
 
-intlFormatDateTime("2022-04-13T14:40:26Z", {timezone: TimezoneEnum.TZ_AMERICA_ARGENTINA_BUENOS_AIRES});
+intlFormatDateTime("2022-04-13T14:40:26Z", {
+  timezone: TimezoneEnum.TZ_AMERICA_ARGENTINA_BUENOS_AIRES,
+});
 ```
 
 You can pass format options to the `intlFormatDateTime` function that you will find in the same file. The formatting options are all contained in two enums: `DateFormat` and `TimeFormat`

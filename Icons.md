@@ -1,42 +1,81 @@
-All icons are located in the [src/public/icons](https://github.com/getlago/lago-front/tree/main/src/public/icons) folder.
+# Icons
 
-## Use an Icon
+## Overview
 
-```tsx
-import { Icon } from "~/components/designSystem";
+Icons are managed in the **design-system package** and shared across the application.
+
+## Location
+
+- **SVG files:** `packages/design-system/src/icons/`
+- **Icon component:** `packages/design-system/src/components/Icon/Icon.tsx`
+- **Integration images:** `packages/design-system/public/images/` (logos for Stripe, Adyen, etc.)
+
+## Using Icons
+
+Import the `Icon` component from the design system:
+
+```typescript
+import { Icon } from "lago-design-system";
 
 const MyComponent = () => {
   return <Icon name="apps" color="error" size="small" />;
 };
 ```
 
-_Note : The **name** property should be the name of the file `src/public/icons/[name].svg`_
+### Props
 
-## Add a new Icon
+| Prop    | Type                             | Description                                             |
+| ------- | -------------------------------- | ------------------------------------------------------- |
+| `name`  | `IconName`                       | The icon name (matches SVG filename without extension)  |
+| `color` | `string`                         | Icon color (e.g., `"primary"`, `"error"`, `"disabled"`) |
+| `size`  | `"small" \| "medium" \| "large"` | Icon size                                               |
 
-1. Add it in the `src/public/icons` folder
-2. Make sur to remove all the `fill` , `height` , `width` properties, `<def>` and `<g>` in the svg.
-3. Add `fill="currentColor"` on the svg tag
-4. Import the new Icon in [src/components/designSystem/icons/mapping.tsx](https://github.com/getlago/lago-front/blob/main/src/components/designSystem/Icon/mapping.tsx) and add the name in `ALL_ICONS` (in the same file).
+## Adding New Icons
 
-You're good to go !
+1. **Add the SVG file** to `packages/design-system/src/icons/`
+
+2. **Clean up the SVG** - Remove unnecessary attributes:
+
+   - Remove `fill`, `height`, `width` attributes
+   - Remove `<defs>` elements
+   - Remove wrapper `<g>` tags if not needed
+   - Add `fill="currentColor"` to enable dynamic coloring
+
+3. **Rebuild the design system package:**
+   ```bash
+   pnpm install
+   ```
+   This triggers the postinstall script that rebuilds the packages.
+
+### SVG Cleanup Example
+
+**Before (raw export):**
 
 ```tsx
-// Ex for step 2 :
-// Before
-<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <g clip-path="url(#clip0)">
-    <path fill-rule="evenodd" clip-rule="evenodd" d="M16.015 7.99001C16.015" fill="#66758F"/>
-  </g>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none">
   <defs>
-    <clipPath id="clip0">
-      <rect width="16" height="16" fill="white"/>
-    </clipPath>
+    <clipPath id="clip0">...</clipPath>
   </defs>
-</svg>
-
-// Should be
-<svg fill="currentColor" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M16.015 7.99001C16.015" />
+  <g clip-path="url(#clip0)">
+    <path fill="#000000" d="M12 2L2 7l10 5 10-5-10-5z" />
+  </g>
 </svg>
 ```
+
+**After (cleaned):**
+
+```tsx
+<svg viewBox="0 0 24 24" fill="currentColor">
+  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+</svg>
+```
+
+## Integration Logos
+
+For third-party integration logos (payment providers, connectors, etc.), place them in:
+
+```
+packages/design-system/public/images/
+```
+
+These are typically used as-is without the `Icon` component.

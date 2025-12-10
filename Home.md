@@ -1,3 +1,5 @@
+# lago-front
+
 Welcome to the lago-front wiki!
 
 ## Local Environment Setup
@@ -70,7 +72,7 @@ We use [GraphQL Code Generator](https://www.graphql-code-generator.com/) to auto
 1. Write your query/mutation using Apollo's `gql` tag:
 
 ```typescript
-import { gql } from '@apollo/client'
+import { gql } from "@apollo/client";
 
 export const GET_CUSTOMER = gql`
   query getCustomer($id: ID!) {
@@ -80,7 +82,7 @@ export const GET_CUSTOMER = gql`
       email
     }
   }
-`
+`;
 ```
 
 2. Run the codegen command:
@@ -92,11 +94,11 @@ pnpm codegen
 3. Import and use the generated typed hook:
 
 ```typescript
-import { useGetCustomerQuery } from '~/generated/graphql'
+import { useGetCustomerQuery } from "~/generated/graphql";
 
 const { data, loading, error } = useGetCustomerQuery({
-  variables: { id: customerId }
-})
+  variables: { id: customerId },
+});
 ```
 
 **Important:** Always run `pnpm codegen` after modifying:

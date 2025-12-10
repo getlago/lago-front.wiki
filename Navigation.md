@@ -1,3 +1,5 @@
+# Navigation
+
 We use [React Router V6](https://reactrouter.com/docs/en/v6) to deal with the navigation in the app.
 
 You can find all the route definitions in the router file : [~/core/router/index.js](https://github.com/getlago/lago-front/blob/main/src/core/router/index.tsx).
@@ -13,7 +15,7 @@ Always define the route as `const` and use it wherever you need it in the app :
 navigate("lago-route");
 
 // ✅ Yes
-const LAGO_ROUTE = "/whaterver";
+const LAGO_ROUTE = "/whatever";
 
 navigate(LAGO_ROUTE);
 
