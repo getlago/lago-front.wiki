@@ -7,7 +7,7 @@ By default, the timezone of the app is set to the selected organization timezone
 ```ts
 import { DateTime } from 'luxon'
 
-DateTime.fromISO("2022-04-13T14:40:26Z").toFormat('LLL. dd, yyyy')}
+DateTime.fromISO("2022-04-13T14:40:26Z").toFormat('LLL. dd, yyyy')
 // --> 2022/04/13
 ```
 
@@ -16,13 +16,12 @@ _Note :_ The default format in the app is `LLL. dd, yyyy`
 If you need to use another timezone, you can use the following :
 
 ```ts
-import { formatDateToTZ, getTimezoneConfig } from "~/core/timezone";
+import { intlFormatDateTime } from "~/core/timezone";
 
-const { name, offset /* Can be usefull for displaying informations*/ } =
-  getTimezoneConfig(TZ_AMERICA_ARGENTINA_BUENOS_AIRES);
-
-formatDateToTZ("2022-04-13T14:40:26Z", name);
+intlFormatDateTime("2022-04-13T14:40:26Z", {timezone: TimezoneEnum.TZ_AMERICA_ARGENTINA_BUENOS_AIRES});
 ```
+
+You can pass format options to the `intlFormatDateTime` function that you will find in the same file. The formatting options are all contained in two enums: `DateFormat` and `TimeFormat`
 
 There is also a component that allow to display the date with a tooltip with the same date displayed in different timezone :
 
@@ -133,8 +132,8 @@ const Form = () => {
 
 ### Use in the app
 
-All the translations can be found in the [base.json file](https://github.com/getlago/lago-front/blob/main/ditto/base.json). To use them you can use the **translate** function _(code [here](https://github.com/getlago/lago-front/blob/main/src/hooks/core/useInternationalization.ts#L41))_
-_Note:_ The translations keys are generated through the [ditto](https://www.dittowords.com/) app. If you'd like to own and generate your own translations keys, you'll have to overide the base.json file locally.
+All the translations can be found in the [base.json file](https://github.com/getlago/lago-front/blob/main/translations/base.json). To use them you can use the **translate** function _(code [here](https://github.com/getlago/lago-front/blob/main/src/hooks/core/useInternationalization.ts#L41))_
+_Note:_ The translations keys are generated through the `pnpm run translations:add {number}` command.
 
 ```ts
 type translate = (
@@ -175,7 +174,7 @@ For each key, include `{{key}}` in your translation string - which will be parse
   // In app link
   "translation_in_app_key_id": "Already have an account? <a data-text=\"Log in\" href=\"{{link}}\">-</a>",
   // Link to another website
-  "translation_outter_key_id": "By signing up, you agree to our <a rel=\"external\" target=\"_blank\" href=\"https://www.getlago.com/terms-of-service\">Terms of Service</a> and <a rel=\"external\" target=\"_blank\" href=\"https://www.getlago.com/privacy-policy\">Privacy Policy</a>.\nAlready have an account? <a data-text=\"Log in\" href=\"{{link}}\">-</a>"
+  "translation_outer_key_id": "By signing up, you agree to our <a rel=\"external\" target=\"_blank\" href=\"https://www.getlago.com/terms-of-service\">Terms of Service</a> and <a rel=\"external\" target=\"_blank\" href=\"https://www.getlago.com/privacy-policy\">Privacy Policy</a>.\nAlready have an account? <a data-text=\"Log in\" href=\"{{link}}\">-</a>"
 }
 ```
 
@@ -189,7 +188,7 @@ const MyComponent = () => {
 
     return (
         <Typography html={translate('translation_key_id', { link: '/login' })} />
-        <Typography html={translate('translation_outter_key_id')} />
+        <Typography html={translate('translation_outer_key_id')} />
     )
 }
 ```
@@ -227,28 +226,12 @@ const MyComponent = ({ count }) => {
 // output for count === 4 --> "I have 4 cakes"
 ```
 
-We are using [Ditto](https://www.dittowords.com/) based on our Figma files to generate the translations.
-
 ### Upload the translation keys (Lago team)
 
-1. Go to [Ditto](https://app.dittowords.com/projects) projects and add a new one by importing an existing figma file
-2. Once done, choose which frame you need (try to import the fewer frame to get a maximum of translations)
-3. On each frame, select the translations you need and hide the other ones (you can select several and hide it on the right panel)
-4. Don't forget to turn on the **developer mode**
+We are only using a command to handle our translations so you can easily add one key
 
-   <img height="70" src="images/ditto-developper-mode.png">
+1. Open your terminal in the front project
+2. Execute the command `pnpm run translations:add`
+3. you can even add multiple keys using `pnpm run translations:add {number}` like `pnpm run translations:add 3`
 
-5. Run the command `yarn ditto:addNew` and select the new project
-6. Run the command `yarn ditto` to update all the translations
-7. Use the id of translation you want to use in your code and you're good to go !
-
-_Note_: If you want to update a translation, update it in ditto and then re-run the `yarn ditto` command
-
-⚠️ Once you're new project is used in production, to avoid resync issues with figma, make sure to unlink the project:
-
-1. On the left pannel of a project click on **manage**
-2. Click on each frame "unlink group"
-
-  <img  height="200" src="images/unlink-ditto.png">
-
-3. **Save**, and place you project in the [Production Folder](https://app.dittowords.com/folders/62b417f3c038ffeccff084d1)
+_Note_: If you want to update a translation, simply update the key in the base.json but also in the other translation files
