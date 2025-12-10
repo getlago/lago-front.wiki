@@ -1,5 +1,3 @@
-# Search object in list
-
 Some list in the app are searchable. To have the same behaviour everywhere in the app, we've defined a hook and a component to help deal with the search.
 
 <img src="images/search.png">

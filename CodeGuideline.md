@@ -1,5 +1,3 @@
-# Code guidelines
-
 We use prettier and a linter. Please make sure your code editor is correctly configured.
 
 ## General Rules

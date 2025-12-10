@@ -1,5 +1,3 @@
-# Testing Best Practices
-
 ## Testing Stack
 
 - **Jest** + **Testing Library** - Unit and component tests
@@ -49,13 +47,11 @@ The project uses `data-test` (not `data-testid`) as the test ID attribute, confi
 
 ```tsx
 // ✅ Good - Constant exported from component
-export const DEFAULT_BADGE_TEST_ID = 'default-badge'
+export const DEFAULT_BADGE_TEST_ID = "default-badge";
 
 export const PaymentMethodDetailsCell = ({ item }: Props): JSX.Element => {
-  return (
-    <Chip data-test={DEFAULT_BADGE_TEST_ID} label="Default" />
-  )
-}
+  return <Chip data-test={DEFAULT_BADGE_TEST_ID} label="Default" />;
+};
 ```
 
 2. **Import and use the constant in tests:**
@@ -64,26 +60,26 @@ export const PaymentMethodDetailsCell = ({ item }: Props): JSX.Element => {
 import {
   DEFAULT_BADGE_TEST_ID,
   PaymentMethodDetailsCell,
-} from '../PaymentMethodDetailsCell'
+} from "../PaymentMethodDetailsCell";
 
-it('displays default badge', () => {
-  render(<PaymentMethodDetailsCell item={paymentMethod} />)
-  const badge = screen.getByTestId(DEFAULT_BADGE_TEST_ID)
-  expect(badge).toBeInTheDocument()
-})
+it("displays default badge", () => {
+  render(<PaymentMethodDetailsCell item={paymentMethod} />);
+  const badge = screen.getByTestId(DEFAULT_BADGE_TEST_ID);
+  expect(badge).toBeInTheDocument();
+});
 ```
 
 ### What to Avoid
 
 ```tsx
 // ❌ Bad - Hardcoded string in component
-<Chip data-test="default-badge" label="Default" />
+<Chip data-test="default-badge" label="Default" />;
 
 // ❌ Bad - Hardcoded string in test
-const badge = screen.getByTestId('default-badge')
+const badge = screen.getByTestId("default-badge");
 
 // ⚠️ Avoid - Using translation keys as test IDs
-const badge = screen.getByTestId('text_17440321235444hcxi31f8j6')
+const badge = screen.getByTestId("text_17440321235444hcxi31f8j6");
 ```
 
 ### Naming Convention
@@ -93,11 +89,11 @@ const badge = screen.getByTestId('text_17440321235444hcxi31f8j6')
 
 ### Why Constants?
 
-| Approach | Problem |
-|----------|---------|
-| Hardcoded strings | Prone to typos, difficult to refactor, no type safety |
-| Translation keys | Can change, couples tests to i18n, tests break when labels change |
-| **Constants** | Type-safe, easy to refactor, clear intent |
+| Approach          | Problem                                                           |
+| ----------------- | ----------------------------------------------------------------- |
+| Hardcoded strings | Prone to typos, difficult to refactor, no type safety             |
+| Translation keys  | Can change, couples tests to i18n, tests break when labels change |
+| **Constants**     | Type-safe, easy to refactor, clear intent                         |
 
 ## Testing Library Best Practices
 
@@ -105,12 +101,12 @@ const badge = screen.getByTestId('text_17440321235444hcxi31f8j6')
 
 ```tsx
 // ✅ Preferred - queries that reflect user interaction
-screen.getByRole('button', { name: /submit/i })
-screen.getByLabelText('Email')
-screen.getByPlaceholderText('Search...')
+screen.getByRole("button", { name: /submit/i });
+screen.getByLabelText("Email");
+screen.getByPlaceholderText("Search...");
 
 // ⚠️ Use when necessary
-screen.getByTestId(SUBMIT_BUTTON_TEST_ID)
+screen.getByTestId(SUBMIT_BUTTON_TEST_ID);
 ```
 
 ### Async Handling
@@ -118,27 +114,27 @@ screen.getByTestId(SUBMIT_BUTTON_TEST_ID)
 ```tsx
 // ✅ Good - wait for elements
 await waitFor(() => {
-  expect(screen.getByText('Success')).toBeInTheDocument()
-})
+  expect(screen.getByText("Success")).toBeInTheDocument();
+});
 
 // ✅ Good - findBy queries
-const element = await screen.findByText('Loaded data')
+const element = await screen.findByText("Loaded data");
 ```
 
 ### User Events
 
 ```tsx
-import userEvent from '@testing-library/user-event'
+import userEvent from "@testing-library/user-event";
 
-it('handles form submission', async () => {
-  const user = userEvent.setup()
-  render(<MyForm />)
+it("handles form submission", async () => {
+  const user = userEvent.setup();
+  render(<MyForm />);
 
-  await user.type(screen.getByLabelText('Name'), 'John')
-  await user.click(screen.getByRole('button', { name: /submit/i }))
+  await user.type(screen.getByLabelText("Name"), "John");
+  await user.click(screen.getByRole("button", { name: /submit/i }));
 
-  expect(screen.getByText('Submitted!')).toBeInTheDocument()
-})
+  expect(screen.getByText("Submitted!")).toBeInTheDocument();
+});
 ```
 
 ## Cypress E2E Tests

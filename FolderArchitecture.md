@@ -1,5 +1,3 @@
-# Folder Architecture
-
 ## Philosophy
 
 > **Keep code as close to where it's used as possible, until you need it elsewhere.**
@@ -117,27 +115,27 @@ packages/design-system/
 Import these via the package:
 
 ```typescript
-import { Button, Icon, Typography } from 'lago-design-system'
+import { Button, Icon, Typography } from "lago-design-system";
 // or
-import { Button } from '~/components/designSystem'
+import { Button } from "~/components/designSystem";
 ```
 
 ## File Naming
 
-| Type | Convention | Example |
-|------|------------|---------|
-| Components | PascalCase folder + file | `CustomerCard/CustomerCard.tsx` |
-| Hooks | camelCase with `use` prefix | `useCustomerStatus.ts` |
-| Utilities | camelCase | `formatAmount.ts` |
-| Types | camelCase | `types.ts` |
-| Tests | Same name + `.test.ts(x)` | `CustomerCard.test.tsx` |
+| Type       | Convention                  | Example                         |
+| ---------- | --------------------------- | ------------------------------- |
+| Components | PascalCase folder + file    | `CustomerCard/CustomerCard.tsx` |
+| Hooks      | camelCase with `use` prefix | `useCustomerStatus.ts`          |
+| Utilities  | camelCase                   | `formatAmount.ts`               |
+| Types      | camelCase                   | `types.ts`                      |
+| Tests      | Same name + `.test.ts(x)`   | `CustomerCard.test.tsx`         |
 
 ## Quick Reference
 
-| Question | Answer |
-|----------|--------|
-| Where do I put a new component? | In the feature's `pages/` folder first |
-| When do I move it to `components/`? | When it's used by multiple features |
-| Where are shared hooks? | `src/hooks/` |
-| Where are GraphQL types? | `src/generated/` (auto-generated) |
-| Where are design system components? | `packages/design-system/` |
+| Question                            | Answer                                 |
+| ----------------------------------- | -------------------------------------- |
+| Where do I put a new component?     | In the feature's `pages/` folder first |
+| When do I move it to `components/`? | When it's used by multiple features    |
+| Where are shared hooks?             | `src/hooks/`                           |
+| Where are GraphQL types?            | `src/generated/` (auto-generated)      |
+| Where are design system components? | `packages/design-system/`              |

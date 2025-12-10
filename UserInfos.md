@@ -1,5 +1,3 @@
-# User infos
-
 Some infos needs to be accessible in the whole app and we want to avoid to always define the GQL, new query etc.
 To do so, we gave access to a few hooks to help access those informations:
 

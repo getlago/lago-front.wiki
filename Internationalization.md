@@ -1,5 +1,3 @@
-# Internationalization
-
 ## Dates
 
 We use the [Luxon](https://moment.github.io/luxon/#/) library to format dates.

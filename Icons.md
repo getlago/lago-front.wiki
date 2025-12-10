@@ -1,5 +1,3 @@
-# Icons
-
 ## Overview
 
 Icons are managed in the **design-system package** and shared across the application.

@@ -1,5 +1,3 @@
-# lago-front
-
 Welcome to the lago-front wiki!
 
 ## Local Environment Setup
