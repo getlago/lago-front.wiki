@@ -17,7 +17,7 @@ Please refer to the [main Lago Wiki](https://github.com/getlago/lago/wiki) for f
 | [TailwindCSS](https://tailwindcss.com/)                               | Utility-first CSS framework    |
 | [Vite](https://vitejs.dev/)                                           | Build tool and dev server      |
 | [Luxon](https://moment.github.io/luxon/)                              | Date/time handling             |
-| [Formik](https://formik.org/) + [Yup](https://github.com/jquense/yup) | Form management and validation |
+| [Tanstack form](https://tanstack.com/form/latest) + [Zod](https://zod.dev/) | Form management and validation |
 
 ### Development Tools
 
@@ -122,11 +122,8 @@ src/
 └── styles/            # Reusable styled components
 ```
 
+The idea behind this is simple: keep it as close to where it’s used as possible until you need it elsewhere.
+
 ### Component Organization
 
 Components are organized by business domain (e.g., `/components/customers/`, `/components/invoices/`).
-
-**Important conventions:**
-
-- Form components follow a pattern: base component + Formik-integrated field variant
-- Keep related logic close to where it's used
