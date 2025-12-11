@@ -124,7 +124,7 @@ zIndex: {
   }
 ```
 
-**Be really careful when using zindex and respect the this hierarchy** 👆.
+**Be really careful when using zindex and respect the hierarchy** 👆.
 
 You shouldn't have to use another value for another group of component. If so, discuss it with the team, it might be worth adding another zindex variable.
 
