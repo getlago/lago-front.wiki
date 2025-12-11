@@ -112,4 +112,4 @@ const ComponentToGoBack = () => {
 ```
 
 **onRouteEnter**
-You should probably never use this one, it's only used in the `RouteWrapper` component to make sure user won't access a route that shouldn't be accessible for him/her according to route config.
+You should probably never use this one, it's only used in the `RouteWrapper` component to make sure user won't access a route that shouldn't be accessible for them, according to route config.
