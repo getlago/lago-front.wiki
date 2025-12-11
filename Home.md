@@ -106,23 +106,7 @@ const { data, loading, error } = useGetCustomerQuery({
 
 ## Project Structure
 
-```
-src/
-├── components/        # Feature components organized by domain
-├── core/              # Core utilities, Apollo setup, serializers, constants
-│   ├── apolloClient/  # Apollo Client configuration
-│   │   └── reactiveVars/  # Global state with reactive variables
-│   ├── router/        # React Router configuration
-│   ├── tanstackRouter/# TanStack Router (newer routes)
-│   └── serializers/   # Data serialization utilities
-├── generated/         # Auto-generated GraphQL types (don't edit manually)
-├── hooks/             # Custom React hooks
-├── layouts/           # Layout components
-├── pages/             # Route/page components
-└── styles/            # Reusable styled components
-```
-
-The idea behind this is simple: keep it as close to where it’s used as possible until you need it elsewhere.
+Refer to the [Folder Architecture section](https://github.com/getlago/lago-front/wiki/FolderArchitecture)
 
 ### Component Organization
 
